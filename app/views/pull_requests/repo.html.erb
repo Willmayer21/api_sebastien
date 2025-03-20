@@ -1,0 +1,13 @@
+
+<% if @data.present? %>
+  <ul>
+    <% @data.each do |pr| %>
+      <li>
+        <h2>Title: <%= pr[:title] %></h2>
+        <p>Author: <%= pr[:user][:login] %></p>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <h1>Data not present</h1>
+<% end %>

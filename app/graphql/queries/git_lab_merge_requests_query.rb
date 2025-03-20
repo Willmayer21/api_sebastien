@@ -1,0 +1,49 @@
+require "graphql/client"
+require "graphql/client/http"
+
+
+module Queries
+  class GitLabMergeRequestsQuery
+    include GitLabGraphQLClient
+
+    MergeRequestsQuery = Client.parse <<~GRAPHQL
+      query($fullPath: ID!, $first: Int) {
+        project(fullPath: $fullPath) {
+          mergeRequests(first: $first, state: opened) {
+            edges {
+              node {
+                title
+                iid
+                author {
+                  username
+                }
+                createdAt
+                mergedAt
+                state
+              }
+            }
+          }
+        }
+      }
+        GRAPHQL
+
+    def self.fetch(full_path, first)
+      response = Client.query(
+        MergeRequestsQuery,
+        variables: { fullPath: full_path, first: first }
+      )
+
+      if response.errors.any?
+        raise "GraphQL Error: #{response.errors[:data].join(', ')}"
+      end
+
+      response.data.project.merge_requests.edges.map do |mr|
+        {
+          number: mr.node.iid,
+          title: mr.node.title,
+          author: mr.node.author.username
+        }
+      end
+    end
+  end
+end
