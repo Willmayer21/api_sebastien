@@ -4,6 +4,10 @@ gem "octokit"
 
 gem 'graphql-client'
 
+gem "faraday-retry"
+
+gem "dotenv"
+
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
 gem "rails", "~> 8.0.2"
 # The modern asset pipeline for Rails [https://github.com/rails/propshaft]
